@@ -1,0 +1,9 @@
+// identity-sensor-sources | XDR | IdentityLogonEvents
+// Purpose: Shows which domain controllers send identity logon data, and how recently.
+// Note: Compare with Get-ADDomainController. A controller that is missing here needs a sensor check.
+IdentityLogonEvents
+| where Timestamp > ago(7d) and isnotempty(DestinationDeviceName) and Application =~ "Active Directory"
+// DestinationDeviceName is the domain controller that answered the logon.
+| summarize Events=count(), Protocols=make_set(Protocol,10), Accounts=dcount(AccountSid), LastSeen=max(Timestamp) by DestinationDeviceName
+| extend SilentHours = datetime_diff("hour", now(), LastSeen)
+| order by SilentHours desc

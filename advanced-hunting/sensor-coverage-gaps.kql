@@ -1,0 +1,12 @@
+// sensor-coverage-gaps | XDR | DeviceInfo
+// Purpose: Finds devices that Defender can see but does not protect, or that stopped reporting.
+// Note: Discovered devices include phones and printers. Start with servers and workstations.
+DeviceInfo
+| where Timestamp > ago(30d)
+// Latest state of each device in 30 days, so a device that went quiet is still found.
+| summarize arg_max(Timestamp, DeviceName, DeviceType, OSPlatform, OnboardingStatus, SensorHealthState, IsExcluded, JoinType, PublicIP) by DeviceId
+// Three gaps: never onboarded, sensor has a problem, or onboarded but silent for a week.
+| extend Gap = case(OnboardingStatus == "Can be onboarded", "Not onboarded", OnboardingStatus == "Onboarded" and SensorHealthState !in ("Active",""), strcat("Sensor: ", SensorHealthState), OnboardingStatus == "Onboarded" and Timestamp < ago(7d), "No data for 7 days", "")
+| where isnotempty(Gap) and IsExcluded != true
+| summarize Devices=count(), Sample=make_set(DeviceName,20), OldestSeen=min(Timestamp) by Gap, DeviceType, OSPlatform
+| order by Devices desc

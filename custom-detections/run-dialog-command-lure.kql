@@ -1,0 +1,13 @@
+// run-dialog-command-lure | XDR | DeviceRegistryEvents
+// Purpose: Detects a scripted command pasted into the Run dialog, the ClickFix pattern.
+// Note: Suggested: Continuous (NRT) after removing all comment lines, severity High, MITRE T1204.
+// Note: Entity: DeviceId and InitiatingProcessAccountUpn. IT staff who use Run are the usual false positive.
+DeviceRegistryEvents
+| where ActionType == "RegistryValueSet"
+// Windows saves every command typed in Win+R under RunMRU. MRUList only stores the order.
+| where RegistryKey has @"\Explorer\RunMRU" and RegistryValueName != "MRUList"
+// First test: a program that can run a script or download a file.
+| where RegistryValueData has_any ("powershell","pwsh","mshta","cmd /c","cmd.exe","curl","certutil","msiexec","rundll32","regsvr32","wscript","bitsadmin")
+// Second test: a sign of a download or hidden code. Both tests must match, so "cmd.exe" alone does not alert.
+| where RegistryValueData has_any ("http","-enc","hidden","iex","invoke-","frombase64","\\\\")
+| project Timestamp, ReportId, DeviceId, DeviceName, InitiatingProcessAccountUpn, InitiatingProcessAccountSid, RegistryValueName, RegistryValueData

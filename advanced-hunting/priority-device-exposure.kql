@@ -1,0 +1,17 @@
+// priority-device-exposure | XDR | DeviceInfo, DeviceTvmSoftwareVulnerabilities, DeviceTvmSoftwareVulnerabilitiesKB
+// Purpose: Lists internet-facing, high-value and server devices with exploitable vulnerabilities.
+// Note: Set asset value in the portal first. Without it, every device looks equal.
+let Devices = DeviceInfo
+    | where Timestamp > ago(7d)
+    | summarize arg_max(Timestamp, DeviceName, DeviceType, OSPlatform, IsInternetFacing, AssetValue, ExposureLevel, OnboardingStatus) by DeviceId
+    | where OnboardingStatus == "Onboarded"
+    // 1 = reachable from the internet, 2 = marked as high value, 3 = other servers. Everything else is dropped.
+    | extend Priority = case(IsInternetFacing == true, 1, AssetValue == "High", 2, DeviceType == "Server", 3, 9)
+    | where Priority < 9;
+// Count exploitable CVEs per device, then add the device details.
+DeviceTvmSoftwareVulnerabilities
+| join kind=inner (DeviceTvmSoftwareVulnerabilitiesKB | where IsExploitAvailable == true | project CveId, CvssScore) on CveId
+| summarize ExploitableCves=dcount(CveId), MaxCvss=max(todouble(CvssScore)), Products=make_set(SoftwareName,15) by DeviceId
+| join kind=inner Devices on DeviceId
+| project Priority, DeviceName, DeviceType, OSPlatform, IsInternetFacing, AssetValue, ExposureLevel, ExploitableCves, MaxCvss, Products
+| order by Priority asc, MaxCvss desc, ExploitableCves desc

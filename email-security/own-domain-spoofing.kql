@@ -1,0 +1,14 @@
+// own-domain-spoofing | XDR | EmailEvents
+// Purpose: Finds delivered inbound mail that claims to come from your own domain and failed DMARC.
+// Note: Expect scanners, marketing tools and ticket systems. Fix their DKIM before moving DMARC to reject.
+let OwnDomains = dynamic(["<YOUR_DOMAIN>"]);
+EmailEvents
+| where Timestamp > ago(14d) and EmailDirection == "Inbound" and SenderFromDomain in~ (OwnDomains)
+| extend Auth = parse_json(AuthenticationDetails)
+// The three results are stored together in one JSON column.
+| extend SPF = tostring(Auth.SPF), DKIM = tostring(Auth.DKIM), DMARC = tostring(Auth.DMARC)
+// Only mail that reached the user. Rejected mail is already handled.
+| where DMARC !~ "pass" and DeliveryAction == "Delivered"
+// Group by sending server. A known vendor needs DKIM. An unknown server is probably spoofing.
+| summarize Messages=dcount(NetworkMessageId), Recipients=dcount(RecipientEmailAddress), Senders=make_set(SenderFromAddress,10), Subjects=make_set(Subject,10), LastSeen=max(Timestamp) by SenderIPv4, SenderMailFromDomain, SPF, DKIM, DMARC
+| order by Messages desc

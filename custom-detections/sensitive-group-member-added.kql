@@ -1,0 +1,12 @@
+// sensitive-group-member-added | XDR | IdentityDirectoryEvents
+// Purpose: Detects a member added to a sensitive on-premises group.
+// Note: Suggested: hourly, severity High, MITRE T1098. Extend the list with your own tier 0 groups.
+let SensitiveGroups = dynamic(["Domain Admins","Enterprise Admins","Schema Admins","Administrators","Account Operators","Backup Operators","Server Operators","DnsAdmins","Group Policy Creator Owners"]);
+IdentityDirectoryEvents
+| where ActionType == "Group Membership changed"
+| extend Fields = parse_json(AdditionalFields)
+// The group name is inside AdditionalFields. TO.GROUP is filled when a member is added.
+| extend AddedTo = tostring(Fields["TO.GROUP"]), RemovedFrom = tostring(Fields["FROM.GROUP"])
+| where AddedTo in~ (SensitiveGroups)
+// Member was added. The Account columns show who did it.
+| project Timestamp, ReportId, AddedTo, Member=coalesce(TargetAccountUpn, TargetAccountDisplayName), AccountUpn, AccountObjectId, AccountSid, AccountName, DeviceName, DestinationDeviceName
