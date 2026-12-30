@@ -2,6 +2,13 @@
 
 Microsoft Defender XDR combines security signals from computers, accounts, email and cloud apps. It shows a lot of information. This repository helps you decide what to do first, add a few useful alerts, and work on cases as a team.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Where to start
 
 1. Rank risk with the [vulnerability pipeline](endpoint-security/README.md).
