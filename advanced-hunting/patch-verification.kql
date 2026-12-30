@@ -1,0 +1,15 @@
+// patch-verification | XDR | DeviceTvmSoftwareInventory, DeviceTvmSoftwareVulnerabilities
+// Purpose: Shows remaining versions of one product after a deployment.
+// Note: Run before the pilot, after the pilot and after each ring. Inventory can take hours to refresh.
+// Status: parser-checked, not run on live telemetry.
+let Vendor = "<SOFTWARE_VENDOR>";
+let Product = "<SOFTWARE_NAME>";
+DeviceTvmSoftwareInventory
+| where SoftwareVendor =~ Vendor and SoftwareName =~ Product
+| join kind=leftouter (
+    DeviceTvmSoftwareVulnerabilities
+    | where SoftwareVendor =~ Vendor and SoftwareName =~ Product
+    | summarize OpenCves=dcount(CveId), Critical=dcountif(CveId, VulnerabilitySeverityLevel == "Critical") by DeviceId, SoftwareVersion
+) on DeviceId, SoftwareVersion
+| summarize Devices=dcount(DeviceId), StillVulnerable=dcountif(DeviceId, coalesce(OpenCves, 0) > 0), MaxOpenCves=max(OpenCves), Sample=make_set_if(DeviceName, coalesce(OpenCves, 0) > 0, 20) by SoftwareVersion
+| order by StillVulnerable desc

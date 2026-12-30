@@ -1,3 +1,14 @@
-# KQL hunting queries organized by data source and threat use case
+# Exposure hunting
 
-Store sanitized, reviewed resources here. Document prerequisites, supported data sources, testing, tuning and rollback where relevant.
+> Rank by what an attacker can use today.
+
+| Query | Question |
+|---|---|
+| [exploitable-critical-by-product](exploitable-critical-by-product.kql) | Which update removes the most real risk? |
+| [priority-device-exposure](priority-device-exposure.kql) | Which important devices are exposed? |
+| [sensor-coverage-gaps](sensor-coverage-gaps.kql) | What are we not seeing? |
+| [patch-verification](patch-verification.kql) | Did the deployment work? |
+
+Vulnerability tables hold the **current** state. Save weekly results if you need a trend. Investigation queries are in [isoc](https://github.com/karimzaki/isoc).
+
+[Repository home](../README.md)

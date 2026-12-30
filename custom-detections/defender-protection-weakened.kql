@@ -1,0 +1,13 @@
+// defender-protection-weakened | XDR | DeviceRegistryEvents
+// Purpose: Detects registry changes that add Defender exclusions or disable protection.
+// Note: Suggested: hourly, severity Medium, MITRE T1562. Exclude your management tool only after checking its process and path.
+// Status: parser-checked, not run on live telemetry.
+DeviceRegistryEvents
+| where ActionType == "RegistryValueSet"
+| where RegistryKey has @"\Microsoft\Windows Defender"
+| extend Change = case(
+    RegistryKey has @"\Exclusions\", "Exclusion added",
+    RegistryValueName in~ ("DisableRealtimeMonitoring","DisableBehaviorMonitoring","DisableIOAVProtection","DisableScriptScanning","DisableAntiSpyware") and RegistryValueData in ("1","0x1","0x00000001"), "Protection disabled",
+    "")
+| where isnotempty(Change)
+| project Timestamp, ReportId, DeviceId, DeviceName, Change, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessCommandLine, InitiatingProcessAccountUpn, InitiatingProcessAccountSid
