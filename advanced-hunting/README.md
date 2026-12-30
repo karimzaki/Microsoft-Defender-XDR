@@ -1,6 +1,10 @@
 # Exposure hunting
 
-> Rank by what an attacker can use today.
+> Four queries that show which security problems to fix first.
+
+## In plain words
+
+Four queries that answer practical questions: which update removes the most risk, which important computers are exposed, which computers have no protection, and whether an update really worked.
 
 | Query | Question |
 |---|---|

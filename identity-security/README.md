@@ -1,6 +1,20 @@
 # Defender for Identity readiness
 
-> The sensor is installed. Now check that it can see.
+> A checklist to confirm that Defender can see every domain controller.
+
+## In plain words
+
+Defender for Identity watches the servers that check passwords inside your network. If one server has no sensor, attacks through that server are invisible. This page is a checklist to confirm that every server is watched and sends complete data.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| NTLM | Old Windows sign-in method that attackers can misuse |
+| Managed identity | An Azure account for a program. No password to store |
+
+</details>
 
 ## Readiness list
 

@@ -1,6 +1,20 @@
 # Email threats: control by technique
 
-> Do not ask "are we protected from phishing?" Ask which technique.
+> Six types of email attack, and the first control for each.
+
+## In plain words
+
+"Phishing" is a general word for several different attacks. A control that stops one may do nothing against another. This page lists six common methods. For each one it says what the user sees, which control to use first, and where to look for signs.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| MFA | Multifactor authentication: a second proof besides the password |
+| DMARC | Tells other mail systems what to do with mail that fails the checks |
+
+</details>
 
 | Technique | What the user sees | First control | Signal |
 |---|---|---|---|

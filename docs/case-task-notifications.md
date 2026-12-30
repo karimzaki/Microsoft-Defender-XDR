@@ -1,6 +1,19 @@
 # Tell people they own a task
 
-> A task nobody knows about has no owner.
+> Send an email when someone receives a security task.
+
+## In plain words
+
+In Defender, a team lead can give a colleague a task inside a security case. If the colleague does not have the portal open, the task can wait for days. This page shows two ways to send an email automatically when a task is assigned, and how to stop duplicate emails.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| RBAC | Role-based access control: rights given through roles |
+
+</details>
 
 ## Problem
 

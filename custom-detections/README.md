@@ -1,6 +1,10 @@
 # Custom detections
 
-> Three rules I can explain beat thirty I inherited.
+> Three extra alerts for Defender, and how to test them before use.
+
+## In plain words
+
+Defender has many built-in alerts. You can add your own for behavior that matters to you. Here are three: a user is tricked into pasting a command, someone weakens the antivirus, and someone is added to a powerful group. Each one explains how to test it before you switch it on.
 
 | Detection | Frequency | Severity | Technique |
 |---|---|---|---|

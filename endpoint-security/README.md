@@ -1,6 +1,20 @@
 # Vulnerability pipeline
 
-> Patching without verification is hope with a change number.
+> How to turn thousands of software weaknesses into a short list of work.
+
+## In plain words
+
+Defender can list thousands of software weaknesses. Nobody can fix thousands of items. But one update to one product often fixes many of them. This guide groups weaknesses by product, gives each product an owner and a date, tests the update on a few computers, and then checks that the weakness is really gone.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| PIM | Privileged Identity Management: administrator rights only when needed and for a limited time |
+| Managed identity | An Azure account for a program. No password to store |
+
+</details>
 
 ```mermaid
 flowchart LR

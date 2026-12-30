@@ -1,8 +1,8 @@
 # Microsoft Defender XDR: from exposure to response
 
-> A list of ten thousand vulnerabilities is not a plan. Ten decisions are.
+> Find the most important security problems on computers, accounts and email, and fix them first.
 
-Defender XDR sees endpoint, identity, email and cloud apps together. The value appears when those signals change what a team does on Monday. This repository covers exposure work, detections I would defend in a review, and the operating details around cases.
+Microsoft Defender XDR combines security signals from computers, accounts, email and cloud apps. It shows a lot of information. This repository helps you decide what to do first, add a few useful alerts, and work on cases as a team.
 
 ## Start here
 

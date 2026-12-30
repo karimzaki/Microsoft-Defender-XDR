@@ -1,6 +1,20 @@
 # Defender for Cloud Apps: use the signal twice
 
-> The best policy is one that another product already enforces.
+> Two practical uses of Defender for Cloud Apps.
+
+## In plain words
+
+Defender for Cloud Apps sees what users do inside cloud services. This page covers two uses. First: when a user appears in two distant countries within a short time, let that signal trigger your existing sign-in rule. Second: control downloads and uploads when someone works from a private computer.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| Tor | A network that hides where a user comes from |
+
+</details>
 
 ## Impossible travel that acts
 
